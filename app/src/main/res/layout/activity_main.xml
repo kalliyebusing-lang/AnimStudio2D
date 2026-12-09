@@ -5,7 +5,6 @@
     android:layout_height="match_parent"
     android:background="#1E1E1E">
 
-    <!-- Barra Superior de Ferramentas -->
     <LinearLayout
         android:id="@+id/topToolbar"
         android:layout_width="match_parent"
@@ -15,36 +14,25 @@
         android:gravity="center_vertical"
         android:padding="8dp"
         app:layout_constraintTop_toTopOf="parent">
-        
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="AnimStudio 2D - Fase 2"
+            android:text="AnimStudio 2D - Desenho Ativo"
             android:textColor="#FFFFFF"
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Área de Desenho Principal -->
-    <FrameLayout
-        android:id="@+id/canvasArea"
+    <!-- Nova área de desenho -->
+    <com.animstudio.DrawingView
+        android:id="@+id/drawingView"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:background="#121212"
         app:layout_constraintTop_toBottomOf="@id/topToolbar"
         app:layout_constraintBottom_toTopOf="@id/timelineArea"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/rightPanel">
+        app:layout_constraintEnd_toStartOf="@id/rightPanel" />
 
-        <TextView
-            android:id="@+id/jniTextView"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:textColor="#AAAAAA"
-            android:text="A carregar motor..." />
-    </FrameLayout>
-
-    <!-- Painel Direito (Propriedades/Camadas) -->
     <LinearLayout
         android:id="@+id/rightPanel"
         android:layout_width="150dp"
@@ -54,7 +42,6 @@
         app:layout_constraintTop_toBottomOf="@id/topToolbar"
         app:layout_constraintBottom_toTopOf="@id/timelineArea"
         app:layout_constraintEnd_toEndOf="parent">
-        
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -64,7 +51,6 @@
             android:background="#333333"/>
     </LinearLayout>
 
-    <!-- Timeline Inferior -->
     <LinearLayout
         android:id="@+id/timelineArea"
         android:layout_width="match_parent"
@@ -72,7 +58,6 @@
         android:background="#2D2D2D"
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent">
-        
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

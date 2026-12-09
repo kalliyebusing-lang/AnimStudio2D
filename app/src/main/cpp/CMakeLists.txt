@@ -1,9 +1,10 @@
 cmake_minimum_required(VERSION 3.22.1)
 project("animstudio")
 
-# Por agora, criamos apenas uma biblioteca nativa básica.
-# Na Fase 3, adicionaremos os ficheiros do ThorVG aqui.
 add_library(animstudio SHARED native-lib.cpp)
 
 find_library(log-lib log)
-target_link_libraries(animstudio ${log-lib})
+find_library(android-lib android)
+find_library(jnigraphics-lib jnigraphics)
+
+target_link_libraries(animstudio ${log-lib} ${android-lib} ${jnigraphics-lib})
