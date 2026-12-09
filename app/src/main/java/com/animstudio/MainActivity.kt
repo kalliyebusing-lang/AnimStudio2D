@@ -1,8 +1,9 @@
 package com.animstudio
 
+import android.graphics.Color
 import android.os.Bundle
 import android.view.View
-import android.view.animation.AnimationUtils
+import android.widget.Button
 import android.widget.ImageButton
 import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
@@ -11,6 +12,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var rightPanel: LinearLayout
     private lateinit var timelineArea: LinearLayout
+    private lateinit var drawingView: DrawingView
     private var isRightPanelVisible = true
     private var isTimelineVisible = true
 
@@ -20,10 +22,13 @@ class MainActivity : AppCompatActivity() {
 
         rightPanel = findViewById(R.id.rightPanel)
         timelineArea = findViewById(R.id.timelineArea)
+        drawingView = findViewById(R.id.drawingView)
         val btnToggleRight = findViewById<ImageButton>(R.id.btnToggleRightPanel)
         val btnToggleTimeline = findViewById<ImageButton>(R.id.btnToggleTimeline)
+        val btnLimpar = findViewById<Button>(R.id.btnLimpar)
+        val btnPincel = findViewById<ImageButton>(R.id.btnPincel)
+        val btnBorracha = findViewById<ImageButton>(R.id.btnBorracha)
 
-        // Botão para esconder/mostrar o painel da direita
         btnToggleRight.setOnClickListener {
             if (isRightPanelVisible) {
                 rightPanel.visibility = View.GONE
@@ -32,26 +37,42 @@ class MainActivity : AppCompatActivity() {
                 rightPanel.visibility = View.VISIBLE
                 isRightPanelVisible = true
             }
-            // Força a tela de desenho a atualizar o tamanho
-            findViewById<DrawingView>(R.id.drawingView).invalidate()
+            drawingView.invalidate()
         }
 
-        // Botão para esconder/mostrar a timeline
         btnToggleTimeline.setOnClickListener {
             if (isTimelineVisible) {
-                // Reduz a altura para 40dp
                 val params = timelineArea.layoutParams
                 params.height = 40 * resources.displayMetrics.density.toInt()
                 timelineArea.layoutParams = params
                 isTimelineVisible = false
             } else {
-                // Volta a altura para 120dp
                 val params = timelineArea.layoutParams
                 params.height = 120 * resources.displayMetrics.density.toInt()
                 timelineArea.layoutParams = params
                 isTimelineVisible = true
             }
-            findViewById<DrawingView>(R.id.drawingView).invalidate()
+            drawingView.invalidate()
         }
+
+        btnLimpar.setOnClickListener {
+            drawingView.limparTela()
+        }
+
+        // Ferramentas
+        btnPincel.setOnClickListener {
+            drawingView.isEraserMode = false
+        }
+
+        btnBorracha.setOnClickListener {
+            drawingView.isEraserMode = true
+        }
+
+        // Paleta de cores
+        findViewById<View>(R.id.colorWhite).setOnClickListener { drawingView.currentColor = Color.WHITE }
+        findViewById<View>(R.id.colorRed).setOnClickListener { drawingView.currentColor = Color.RED }
+        findViewById<View>(R.id.colorGreen).setOnClickListener { drawingView.currentColor = Color.GREEN }
+        findViewById<View>(R.id.colorBlue).setOnClickListener { drawingView.currentColor = Color.BLUE }
+        findViewById<View>(R.id.colorYellow).setOnClickListener { drawingView.currentColor = Color.YELLOW }
     }
 }
