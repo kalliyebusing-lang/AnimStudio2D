@@ -20,11 +20,13 @@ jobs:
         distribution: 'temurin'
         cache: gradle
 
-     - name: Setup Android SDK
-  uses: android-actions/setup-android@v3
-  with:
-    packages: 'platform-tools'
+    # Correção 1: Instalar apenas o platform-tools para evitar o erro do pacote 'tools'
+    - name: Setup Android SDK
+      uses: android-actions/setup-android@v3
+      with:
+        packages: 'platform-tools'
 
+    # Garante que o Gradle Wrapper está executável
     - name: Generate Gradle Wrapper
       run: |
         if [ ! -f "gradlew" ]; then
@@ -32,10 +34,11 @@ jobs:
         fi
         chmod +x gradlew
 
+    # Compila o APK
     - name: Build with Gradle
       run: ./gradlew assembleDebug --no-daemon --stacktrace
 
-    # ATENÇÃO AQUI: Mudou de @v3 para @v4
+    # Correção 2: Atualizado para v4 (o v3 foi desativado pelo GitHub)
     - name: Upload APK Artifact
       uses: actions/upload-artifact@v4
       with:
