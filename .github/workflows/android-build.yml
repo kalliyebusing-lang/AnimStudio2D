@@ -23,7 +23,6 @@ jobs:
     - name: Setup Android SDK
       uses: android-actions/setup-android@v3
 
-    # Isso gera o gradlew se ele não existir no repositório
     - name: Generate Gradle Wrapper
       run: |
         if [ ! -f "gradlew" ]; then
@@ -31,13 +30,12 @@ jobs:
         fi
         chmod +x gradlew
 
-    # Compila o APK
     - name: Build with Gradle
       run: ./gradlew assembleDebug --no-daemon --stacktrace
 
-    # Guarda o APK para download
+    # ATENÇÃO AQUI: Mudou de @v3 para @v4
     - name: Upload APK Artifact
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: AnimStudio-Debug-APK
         path: app/build/outputs/apk/debug/app-debug.apk
