@@ -26,8 +26,8 @@ class DrawingView @JvmOverloads constructor(
     private external fun getStrokeColor(index: Int): Int
     private external fun getStrokeWidth(index: Int): Float
 
-    // Ferramentas
-    var currentColor: Int = Color.WHITE
+    // Ferramentas (Padrão: Pincel Preto, Espessura 8)
+    var currentColor: Int = Color.BLACK
     var currentWidth: Float = 8f
     var isEraserMode: Boolean = false
 
