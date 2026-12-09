@@ -58,7 +58,7 @@ class DrawingView @JvmOverloads constructor(
                 addPoint(event.x, event.y)
             }
         }
-        invalidate() // Manda o Android redesenhar a tela
+        invalidate()
         return true
     }
 }
