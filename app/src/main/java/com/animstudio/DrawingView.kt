@@ -17,16 +17,24 @@ class DrawingView @JvmOverloads constructor(
         init { System.loadLibrary("animstudio") }
     }
 
-    // Funções JNI
+    // JNI Camadas
+    external fun getLayerCount(): Int
+    external fun addLayer()
+    external fun setActiveLayer(index: Int)
+    external fun getActiveLayerIndex(): Int
+    external fun toggleLayerVisibility(index: Int): Boolean
+    external fun isLayerVisible(index: Int): Boolean
+
+    // JNI Desenho
     private external fun startStroke(x: Float, y: Float, color: Int, width: Float, eraser: Boolean)
     private external fun addPoint(x: Float, y: Float)
-    private external fun clearCanvas()
-    private external fun getStrokeCount(): Int
-    private external fun getStrokePoints(index: Int): FloatArray
-    private external fun getStrokeColor(index: Int): Int
-    private external fun getStrokeWidth(index: Int): Float
+    external fun clearCanvas()
+    private external fun getStrokeCount(layerIndex: Int): Int
+    private external fun getStrokePoints(layerIndex: Int, strokeIndex: Int): FloatArray
+    private external fun getStrokeColor(layerIndex: Int, strokeIndex: Int): Int
+    private external fun getStrokeWidth(layerIndex: Int, strokeIndex: Int): Float
 
-    // Ferramentas (Padrão: Pincel Preto, Espessura 8)
+    // Ferramentas
     var currentColor: Int = Color.BLACK
     var currentWidth: Float = 8f
     var isEraserMode: Boolean = false
@@ -40,20 +48,25 @@ class DrawingView @JvmOverloads constructor(
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        val count = getStrokeCount()
-        for (i in 0 until count) {
-            val pts = getStrokePoints(i)
-            if (pts.size >= 2) {
-                paint.color = getStrokeColor(i)
-                paint.strokeWidth = getStrokeWidth(i)
-                val path = Path()
-                path.moveTo(pts[0], pts[1])
-                var j = 2
-                while (j < pts.size) {
-                    path.lineTo(pts[j], pts[j + 1])
-                    j += 2
+        val layerCount = getLayerCount()
+        for (l in 0 until layerCount) {
+            if (!isLayerVisible(l)) continue // Pula camadas escondidas
+
+            val strokeCount = getStrokeCount(l)
+            for (i in 0 until strokeCount) {
+                val pts = getStrokePoints(l, i)
+                if (pts.size >= 2) {
+                    paint.color = getStrokeColor(l, i)
+                    paint.strokeWidth = getStrokeWidth(l, i)
+                    val path = Path()
+                    path.moveTo(pts[0], pts[1])
+                    var j = 2
+                    while (j < pts.size) {
+                        path.lineTo(pts[j], pts[j + 1])
+                        j += 2
+                    }
+                    canvas.drawPath(path, paint)
                 }
-                canvas.drawPath(path, paint)
             }
         }
     }
@@ -74,7 +87,7 @@ class DrawingView @JvmOverloads constructor(
         return true
     }
 
-    fun limparTela() {
+    fun limparCamadaAtiva() {
         clearCanvas()
         invalidate()
     }
