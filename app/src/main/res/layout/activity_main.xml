@@ -1,144 +1,163 @@
-package com.animstudio
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1E1E1E">
 
-import android.graphics.Color
-import android.os.Bundle
-import android.view.LayoutInflater
-import android.view.View
-import android.widget.Button
-import android.widget.ImageButton
-import android.widget.LinearLayout
-import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+    <LinearLayout
+        android:id="@+id/topToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="#2D2D2D"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="8dp"
+        app:layout_constraintTop_toTopOf="parent">
 
-class MainActivity : AppCompatActivity() {
+        <ImageButton
+            android:id="@+id/btnToggleRightPanel"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_sort_by_size"
+            app:tint="#FFFFFF" />
 
-    private lateinit var rightPanel: LinearLayout
-    private lateinit var timelineArea: LinearLayout
-    private lateinit var drawingView: DrawingView
-    private lateinit var layerListContainer: LinearLayout
-    private var isRightPanelVisible = true
-    private var isTimelineVisible = true
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:text="AnimStudio 2D"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+        <Button
+            android:id="@+id/btnLimpar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:backgroundTint="#FF5252"
+            android:text="Limpar Camada"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp" />
+    </LinearLayout>
 
-        rightPanel = findViewById(R.id.rightPanel)
-        timelineArea = findViewById(R.id.timelineArea)
-        drawingView = findViewById(R.id.drawingView)
-        layerListContainer = findViewById(R.id.layerListContainer)
-        
-        val btnToggleRight = findViewById<ImageButton>(R.id.btnToggleRightPanel)
-        val btnToggleTimeline = findViewById<ImageButton>(R.id.btnToggleTimeline)
-        val btnLimpar = findViewById<Button>(R.id.btnLimpar)
-        val btnAddLayer = findViewById<Button>(R.id.btnAddLayer)
-        val btnPincel = findViewById<ImageButton>(R.id.btnPincel)
-        val btnBorracha = findViewById<ImageButton>(R.id.btnBorracha)
+    <LinearLayout
+        android:id="@+id/leftToolbar"
+        android:layout_width="60dp"
+        android:layout_height="0dp"
+        android:background="#252526"
+        android:orientation="vertical"
+        android:padding="8dp"
+        app:layout_constraintTop_toBottomOf="@id/topToolbar"
+        app:layout_constraintBottom_toTopOf="@id/timelineArea"
+        app:layout_constraintStart_toStartOf="parent">
 
-        drawingView.currentColor = Color.BLACK
-        updateLayerUI() // Desenha a lista de camadas inicial
+        <ImageButton
+            android:id="@+id/btnPincel"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_edit"
+            app:tint="#FFFFFF" />
 
-        btnToggleRight.setOnClickListener {
-            if (isRightPanelVisible) {
-                rightPanel.visibility = View.GONE
-                isRightPanelVisible = false
-            } else {
-                rightPanel.visibility = View.VISIBLE
-                isRightPanelVisible = true
-            }
-            drawingView.invalidate()
-        }
+        <ImageButton
+            android:id="@+id/btnBorracha"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginTop="8dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            app:tint="#FF5252" />
 
-        btnToggleTimeline.setOnClickListener {
-            if (isTimelineVisible) {
-                val params = timelineArea.layoutParams
-                params.height = 40 * resources.displayMetrics.density.toInt()
-                timelineArea.layoutParams = params
-                isTimelineVisible = false
-            } else {
-                val params = timelineArea.layoutParams
-                params.height = 120 * resources.displayMetrics.density.toInt()
-                timelineArea.layoutParams = params
-                isTimelineVisible = true
-            }
-            drawingView.invalidate()
-        }
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#444444"
+            android:layout_marginVertical="12dp"/>
 
-        btnLimpar.setOnClickListener { drawingView.limparCamadaAtiva() }
+        <View android:id="@+id/colorBlack" android:layout_width="30dp" android:layout_height="30dp" android:background="#000000" android:layout_marginBottom="6dp"/>
+        <View android:id="@+id/colorWhite" android:layout_width="30dp" android:layout_height="30dp" android:background="#FFFFFF" android:layout_marginBottom="6dp"/>
+        <View android:id="@+id/colorRed" android:layout_width="30dp" android:layout_height="30dp" android:background="#FF0000" android:layout_marginBottom="6dp"/>
+        <View android:id="@+id/colorGreen" android:layout_width="30dp" android:layout_height="30dp" android:background="#00FF00" android:layout_marginBottom="6dp"/>
+        <View android:id="@+id/colorBlue" android:layout_width="30dp" android:layout_height="30dp" android:background="#0000FF" android:layout_marginBottom="6dp"/>
+        <View android:id="@+id/colorYellow" android:layout_width="30dp" android:layout_height="30dp" android:background="#FFFF00" android:layout_marginBottom="6dp"/>
+    </LinearLayout>
 
-        btnAddLayer.setOnClickListener {
-            drawingView.addLayer()
-            updateLayerUI()
-        }
+    <com.animstudio.DrawingView
+        android:id="@+id/drawingView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#FFFFFF"
+        app:layout_constraintTop_toBottomOf="@id/topToolbar"
+        app:layout_constraintBottom_toTopOf="@id/timelineArea"
+        app:layout_constraintStart_toEndOf="@id/leftToolbar"
+        app:layout_constraintEnd_toStartOf="@id/rightPanel" />
 
-        btnPincel.setOnClickListener {
-            drawingView.isEraserMode = false
-            btnPincel.setColorFilter(Color.WHITE)
-            btnBorracha.setColorFilter(Color.parseColor("#FF5252"))
-        }
+    <LinearLayout
+        android:id="@+id/rightPanel"
+        android:layout_width="160dp"
+        android:layout_height="0dp"
+        android:background="#252526"
+        android:orientation="vertical"
+        app:layout_constraintTop_toBottomOf="@id/topToolbar"
+        app:layout_constraintBottom_toTopOf="@id/timelineArea"
+        app:layout_constraintEnd_toEndOf="parent">
 
-        btnBorracha.setOnClickListener {
-            drawingView.isEraserMode = true
-            btnBorracha.setColorFilter(Color.WHITE)
-            btnPincel.setColorFilter(Color.WHITE)
-        }
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Camadas"
+            android:textColor="#FFFFFF"
+            android:padding="8dp"
+            android:background="#333333"/>
 
-        // Paleta de Cores
-        findViewById<View>(R.id.colorBlack).setOnClickListener { setColor(Color.BLACK) }
-        findViewById<View>(R.id.colorWhite).setOnClickListener { setColor(Color.WHITE) }
-        findViewById<View>(R.id.colorRed).setOnClickListener { setColor(Color.RED) }
-        findViewById<View>(R.id.colorGreen).setOnClickListener { setColor(Color.GREEN) }
-        findViewById<View>(R.id.colorBlue).setOnClickListener { setColor(Color.BLUE) }
-        findViewById<View>(R.id.colorYellow).setOnClickListener { setColor(Color.YELLOW) }
-    }
+        <Button
+            android:id="@+id/btnAddLayer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="+ Nova Camada"
+            android:textSize="12sp"
+            android:layout_margin="8dp"/>
 
-    private fun setColor(color: Int) {
-        drawingView.currentColor = color
-        drawingView.isEraserMode = false
-    }
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+            <LinearLayout
+                android:id="@+id/layerListContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </ScrollView>
+    </LinearLayout>
 
-    // ATUALIZA A LISTA DE CAMADAS NA TELA
-    private fun updateLayerUI() {
-        layerListContainer.removeAllViews()
-        val count = drawingView.getLayerCount()
-        val activeIndex = drawingView.getActiveLayerIndex()
+    <LinearLayout
+        android:id="@+id/timelineArea"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:background="#2D2D2D"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:padding="8dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Timeline / Keyframes"
+                android:textColor="#FFFFFF" />
+            <ImageButton
+                android:id="@+id/btnToggleTimeline"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/arrow_down_float"
+                app:tint="#FFFFFF" />
+        </LinearLayout>
+    </LinearLayout>
 
-        // Desenha de cima para baixo (a camada mais alta aparece no topo)
-        for (i in (0 until count).reversed()) {
-            val layerView = LayoutInflater.from(this).inflate(R.layout.item_layer, layerListContainer, false)
-            val tvName = layerView.findViewById<TextView>(R.id.tvLayerName)
-            val btnVisibility = layerView.findViewById<ImageButton>(R.id.btnLayerVisibility)
-
-            tvName.text = "Camada ${i + 1}"
-
-            // Ícone do olho (visível/invisível)
-            if (drawingView.isLayerVisible(i)) {
-                btnVisibility.setImageResource(android.R.drawable.ic_menu_view)
-                btnVisibility.setColorFilter(Color.WHITE)
-            } else {
-                btnVisibility.setImageResource(android.R.drawable.ic_menu_close_clear_cancel)
-                btnVisibility.setColorFilter(Color.GRAY)
-            }
-
-            // Destacar a camada ativa com fundo diferente
-            if (i == activeIndex) {
-                layerView.setBackgroundColor(Color.parseColor("#444444"))
-            }
-
-            // Selecionar camada ao clicar
-            layerView.setOnClickListener {
-                drawingView.setActiveLayer(i)
-                updateLayerUI()
-            }
-
-            // Ligar/Desligar visibilidade
-            btnVisibility.setOnClickListener {
-                drawingView.toggleLayerVisibility(i)
-                drawingView.invalidate()
-                updateLayerUI()
-            }
-
-            layerListContainer.addView(layerView)
-        }
-    }
-}
+</androidx.constraintlayout.widget.ConstraintLayout>
